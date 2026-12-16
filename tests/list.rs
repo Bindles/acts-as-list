@@ -98,6 +98,20 @@ fn an_empty_list_has_no_first_or_last_item() {
 }
 
 #[test]
+fn a_single_item_is_both_first_and_last() {
+    let mut list = List::new();
+    assert_eq!(list.push(7), 1);
+    assert!(list.is_first(&7));
+    assert!(list.is_last(&7));
+    assert_eq!(list.move_higher(&7), Some(1));
+    assert_eq!(list.move_lower(&7), Some(1));
+    assert_eq!(list.higher(&7), None);
+    assert_eq!(list.lower(&7), None);
+    assert_eq!(list.remove(&7), Some(1));
+    assert!(list.is_empty());
+}
+
+#[test]
 fn scoped_lists_are_independent() {
     let mut scoped: ScopedLists<&str, u32> = ScopedLists::new();
     scoped.list_mut("work").push(1);

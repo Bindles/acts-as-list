@@ -4,6 +4,9 @@
 //! inserting and removing keep the positions free of gaps. [`ScopedLists`]
 //! holds one independent list per scope, like the gem's `scope:` option.
 
+#![forbid(unsafe_code)]
+#![warn(missing_docs)]
+
 use std::collections::HashMap;
 use std::hash::Hash;
 

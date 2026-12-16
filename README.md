@@ -15,7 +15,8 @@ Online: [GitHub](https://github.com/Bindles/acts-as-list) ·
 ## Status
 
 Version 0.1.0. One crate, no dependencies, tests on stable Rust.
-The core is framework-neutral.
+The core is framework-neutral and enables `#![forbid(unsafe_code)]` and
+`#![warn(missing_docs)]`.
 
 ## Rails to Rust
 
@@ -64,6 +65,31 @@ assert_eq!(boards.scope_count(), 2);
 - A missing id returns `None` from every operation that takes an id.
 - `above` and `below` return slices; a top or bottom item gets an empty slice.
 - Each scope in `ScopedLists` has its own independent list.
+
+## API
+
+`List<Id>` is a cloneable vector of items with 1-based positions:
+
+| Method | Returns | Description |
+| --- | --- | --- |
+| `new`, `default` | `List<Id>` | An empty list. |
+| `len`, `is_empty` | `usize`, `bool` | Item count and emptiness. |
+| `items` | `&[Id]` | The items from top to bottom. |
+| `first`, `last` | `Option<&Id>` | The top or bottom item. |
+| `item_at(position)` | `Option<&Id>` | The item at a 1-based position; 0 and past-the-end return `None`. |
+| `position`, `contains` | `Option<usize>`, `bool` | Find an item and its 1-based position. |
+| `is_first`, `is_last` | `bool` | Whether a present item is at the top or bottom. |
+| `push`, `insert` | `usize` | Add or move an item and return its new position. |
+| `remove` | `Option<usize>` | Remove an item, close the gap and return its old position. |
+| `move_higher`, `move_lower` | `Option<usize>` | Move one place and return the position; edges are no-ops. |
+| `move_to_top`, `move_to_bottom` | `Option<usize>` | Move to an edge and return the position. |
+| `higher`, `lower` | `Option<&Id>` | The adjacent item above or below. |
+| `above`, `below` | `Option<&[Id]>` | Slice above or below the item; an edge returns an empty slice. |
+
+`ScopedLists<Scope, Id>` stores independent `List<Id>` values keyed by scope.
+Use `new`/`default`, `list_mut(scope)` (creates on demand), `get(&scope)` and
+`scope_count()`. Every operation that takes an id returns `None` when the id
+is missing.
 
 ## Limits
 
