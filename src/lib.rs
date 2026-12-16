@@ -159,9 +159,7 @@ impl<Id: PartialEq> List<Id> {
     /// Returns the item directly above `id`.
     pub fn higher(&self, id: &Id) -> Option<&Id> {
         let index = self.index_of(id)?;
-        index
-            .checked_sub(1)
-            .and_then(|above| self.items.get(above))
+        index.checked_sub(1).and_then(|above| self.items.get(above))
     }
 
     /// Returns the item directly below `id`.
