@@ -7,6 +7,11 @@ Dense ordered lists and scoped lists with move operations, for Rust.
 A Rust port of the [`acts_as_list`](https://github.com/brendon/acts_as_list) gem.
 Part of [#rustports](https://github.com/Bindles/bindles#rust-ports-rustports).
 
+Online: [GitHub](https://github.com/Bindles/acts-as-list) ·
+[Docs](https://bindles-rust-ports-7k5h3q.freebuff.site/docs/acts-as-list) ·
+[How and why](https://bindles-rust-ports-7k5h3q.freebuff.site/blog/acts-as-list-how-and-why) ·
+[Map](https://github.com/Bindles/bindles#rust-ports-rustports).
+
 ## Status
 
 Version 0.1.0. One crate, no dependencies, tests on stable Rust.
